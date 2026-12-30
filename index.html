@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="Nova — A personal AI assistant created by Alexander Sanders.">
+  <title>Nova — Personal AI</title>
+</head>
+<body>
+  <div class="app">
+    <input
+  type="file"
+  id="model-file"
+  accept=".gguf"
+  hidden
+>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✳</div>
+        <span>NOVA</span>
+        <span class="brand-version">AI</span>
+      </div>
+
+      <button class="new-chat" id="new-chat">
+        <span>＋</span> New conversation
+      </button>
+
+      <div class="sidebar-label">YOUR ASSISTANT</div>
+      <div class="assistant-card">
+        <div class="avatar">✳</div>
+        <div>
+          <strong>Nova</strong>
+          <small>Your personal AI</small>
+        </div>
+        <span class="online-dot" id="sidebar-dot"></span>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="creator">Created by Alexander Sanders</div>
+        <div class="runtime">
+          <span class="runtime-dot"></span>
+          <span id="runtime-status">Model not loaded</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="page-title">Nova Assistant</div>
+          <div class="page-subtitle">Your private, local AI companion</div>
+        </div>
+
+        <button class="model-button" id="load-model">
+          <span class="button-dot"></span>
+          <span id="load-label">Load model</span>
+        </button>
+      </header>
+
+      <section class="workspace">
+        <div class="welcome" id="welcome">
+          <div class="hero-orb">
+            <div class="orb-inner">✳</div>
+          </div>
+
+          <div class="eyebrow">YOUR PERSONAL AI ASSISTANT</div>
+          <h1>Think freely.<br><span>Ask Nova.</span></h1>
+
+          <p class="welcome-description">
+            A private AI experience powered by your own
+            custom Llama model. No external AI API required.
+          </p>
+
+          <div class="model-panel">
+            <div class="model-panel-top">
+              <div class="model-icon">✳</div>
+              <div class="model-details">
+                <strong>Nova</strong>
+                <span>GGUF · Q4_K_M</span>
+              </div>
+              <span class="model-state" id="model-state">NOT LOADED</span>
+            </div>
+
+            <div class="progress-track">
+              <div id="progress-bar"></div>
+            </div>
+            <div class="progress-info" id="progress-info">
+              Initialize your model to begin.
+            </div>
+          </div>
+
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Who are you?">
+              <span>✳</span> Who are you?
+            </button>
+            <button class="suggestion" data-prompt="Explain how AI works.">
+              <span>◇</span> Explain AI
+            </button>
+            <button class="suggestion" data-prompt="Help me brainstorm an idea.">
+              <span>↗</span> Brainstorm
+            </button>
+          </div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chat-form">
+          <textarea
+            id="message"
+            placeholder="Message Nova..."
+            rows="1"
+            disabled
+          ></textarea>
+          <button type="submit" id="send" disabled aria-label="Send message">
+            ↑
+          </button>
+        </form>
+        <div class="composer-caption">
+          Nova can make mistakes. Verify important information.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+<div class="storage-warning" id="storage-warning" hidden>
+  <div class="storage-warning-card">
+    <div class="storage-warning-icon">⚠</div>
+
+    <h2>Nova needs more storage</h2>
+
+    <p>
+      Your browser ran out of storage while loading Nova's AI model.
+      Your device may still have enough space, but this website
+      needs its stored data cleared before trying again.
+    </p>
+
+    <a
+      href="chrome://settings/content/all"
+      id="storage-settings"
+      target="_blank"
+      rel="noopener"
+    >
+      Open browser storage settings ↗
+    </a>
+
+    <p class="storage-instructions">
+      Find this website, open its settings, and choose
+      <strong>Delete data</strong>. Then return to Nova
+      and try loading again.
+    </p>
+
+    <button id="retry-model" type="button">
+      Retry loading Nova
+    </button>
+  </div>
+</div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
